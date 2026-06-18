@@ -1,0 +1,4 @@
+# Settings for bin/eval-index.
+title = "Local Evaluation Reports"
+reports_dir = "reports"
+output_file = "index.html"
