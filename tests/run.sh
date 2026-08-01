@@ -31,4 +31,17 @@ grep -q 'alpha.csv' "$TMP/out/index.html"
 grep -q 'beta.csv' "$TMP/out/index.html"
 grep -q '0.60' "$TMP/out/index.html"
 
+mkdir -p "$TMP/bad"
+cat > "$TMP/bad/bad.csv" <<'CSV'
+case,score
+x,1
+CSV
+if (
+  cd "$TMP"
+  "$ROOT/bin/eval-index" --config index.toml --reports bad --output out/bad.html
+) >/dev/null 2>&1; then
+  echo 'expected missing columns to fail' >&2
+  exit 1
+fi
+
 echo 'all tests passed'
